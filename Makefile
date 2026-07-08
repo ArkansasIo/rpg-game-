@@ -26,7 +26,9 @@ ifdef GBDK_DEBUG
 endif
 
 BIN = $(PROJECTNAME).gbc
-SRC_FILES = $(wildcard $(SRC_DIR)/*.c)
+# Added new system source files
+# Added party AI source
+SRC_FILES = $(wildcard $(SRC_DIR)/*.c) src/quest.c src/inventory.c src/party.c src/inventory_ui.c src/party_ai.c
 DATA_FILES = $(wildcard $(DATA_DIR)/*.c)
 OBJ_FILES = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRC_FILES)) \
 	$(patsubst $(DATA_DIR)/%.c,$(OBJ_DIR)/%.o,$(DATA_FILES))
